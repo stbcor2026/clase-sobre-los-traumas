@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clase 6: Sanando los Traumas que Viven Bajo el Iceberg</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a1620;
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Header de iglesia */
+    .church-header {
+      text-align: center;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 2px solid rgba(74, 141, 183, 0.3);
+      margin-bottom: 2.5rem;
+    }
+
+    .church-name {
+      font-family: 'Merriweather', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #4a8db7;
+      letter-spacing: -0.5px;
+    }
+
+    .church-motto {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #8ba3b8;
+      margin-top: 0.5rem;
+    }
+
+    /* Hero / introducción */
+    .hero {
+      background: linear-gradient(135deg, #0f212f 0%, #0a1620 100%);
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      margin-bottom: 3rem;
+      border: 1px solid rgba(74, 141, 183, 0.25);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #2c5e7f;
+      color: white;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(120deg, #ffffff, #9bc0da);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      max-width: 85%;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .hero p { max-width: 100%; }
+      .hero { padding: 2rem 1.5rem; }
+    }
+
+    /* Sección de trauma: dos columnas */
+    .section-title {
+      font-family: 'Merriweather', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 2rem 0 1.5rem;
+      padding-left: 1rem;
+      border-left: 5px solid #4a8db7;
+    }
+
+    .trauma-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .trauma-card {
+      background: #0f1a24;
+      border-radius: 24px;
+      padding: 1.8rem;
+      border: 1px solid #2a3a48;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .trauma-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -15px rgba(0,0,0,0.5);
+      border-color: #4a8db7;
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      color: #4a8db7;
+      margin-bottom: 1rem;
+    }
+
+    .trauma-card h3 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: #e2e8f0;
+    }
+
+    .trauma-sub {
+      font-weight: 600;
+      color: #9bc0da;
+      margin: 1rem 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* ejemplo biblico */
+    .bible-story {
+      background: linear-gradient(145deg, #0d1822, #09121b);
+      border-radius: 28px;
+      padding: 2.2rem;
+      margin: 2rem 0;
+      border-left: 6px solid #4a8db7;
+    }
+
+    .bible-story h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #f0f4f8;
+    }
+
+    .bible-story h2 i {
+      color: #4a8db7;
+      margin-right: 12px;
+      font-size: 1.8rem;
+    }
+
+    .story-text {
+      margin-top: 1.2rem;
+    }
+
+    .story-text p {
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+
+    .highlight {
+      background: rgba(74, 141, 183, 0.15);
+      border-left: 3px solid #4a8db7;
+      padding: 1rem 1.5rem;
+      margin: 1.2rem 0;
+      border-radius: 0 12px 12px 0;
+    }
+
+    /* consejos */
+    .tips-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0;
+    }
+
+    .tip-card {
+      background: #0f1a24;
+      border-radius: 20px;
+      padding: 1.6rem;
+      text-align: center;
+      transition: all 0.25s;
+      border: 1px solid #253544;
+    }
+
+    .tip-card .tip-number {
+      width: 45px;
+      height: 45px;
+      background: #2c5e7f;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.4rem;
+      margin: 0 auto 1rem;
+      color: white;
+    }
+
+    .tip-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 0.7rem;
+      font-family: 'Merriweather', serif;
+    }
+
+    .tip-card p {
+      color: #a0b8ce;
+      font-size: 0.95rem;
+    }
+
+    /* conclusión */
+    .conclusion-card {
+      background: linear-gradient(135deg, #10212e, #0a1620);
+      border-radius: 28px;
+      padding: 2rem;
+      margin-top: 2.5rem;
+      border: 1px solid #2c5e7f;
+      text-align: center;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      border-top: 1px solid #1f2e3b;
+      color: #7e95ab;
+      font-size: 0.8rem;
+    }
+
+    strong {
+      color: #cfebff;
+    }
+
+    i {
+      color: #9bc0da;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        padding: 1rem;
+      }
+      .bible-story h2 {
+        font-size: 1.5rem;
+      }
+      .tip-card h4 {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Header iglesia -->
+  <header class="church-header">
+    <div class="church-name">Fraternidad de la Nueva Vida</div>
+    <div class="church-motto">Una iglesia emocionalmente sana</div>
+  </header>
+
+  <!-- Introducción: qué son los traumas -->
+  <section class="hero">
+    <div class="hero-tag">Clase 6 · Sanidad interior</div>
+    <h1>Los traumas que viven bajo el iceberg</h1>
+    <p>Todos, absolutamente todos, cargamos con algo. No hay familias perfectas, ni infancias sin heridas, ni caminos sin cicatrices. Un trauma no es solo un evento catastrófico; es cualquier experiencia que desbordó nuestra capacidad de respuesta en ese momento, dejando una huella profunda en nuestra alma. La Biblia no es un libro para personas perfectas, sino el relato de hombres y mujeres quebrados, heridos, que aprendieron —a través del dolor— que Dios sigue siendo Dios.</p>
+  </section>
+
+  <!-- aclaración: trauma ≠ reacción -->
+  <div class="trauma-grid">
+    <div class="trauma-card">
+      <div class="card-icon"><i class="fas fa-brain"></i></div>
+      <h3>¿Qué es el trauma?</h3>
+      <p>El trauma es la herida invisible. Es el miedo que se quedó en el cuerpo cuando alguien nos hirió, cuando nos abandonaron, cuando la vida fue injusta. No es un pecado, no es debilidad espiritual. Es una <strong>conmoción interior</strong> que cambia la manera en que percibimos el mundo, a Dios y a los demás. Puede venir de una sola catástrofe o del goteo constante de pequeñas muertes emocionales.</p>
+    </div>
+    <div class="trauma-card">
+      <div class="card-icon"><i class="fas fa-dove"></i></div>
+      <h3>Trauma ≠ Reacción</h3>
+      <p>Una cosa es lo que nos pasó, y otra cosa muy distinta es cómo aprendimos a sobrevivir a eso. El trauma no es la reacción; el trauma es el <strong>evento o situación abrumadora</strong>. La reacción son nuestros mecanismos de defensa: desconfianza, control excesivo, explosiones de ira, congelamiento, perfeccionismo, agotamiento. Lo que hicimos para sobrevivir no es un pecado; fue un regalo de Dios en ese momento. Pero hoy, quizás, esas reacciones ya no nos protegen; nos limitan.</p>
+    </div>
+  </div>
+
+  <!-- ================= JOSÉ ================= -->
+  <div class="bible-story">
+    <h2><i class="fas fa-praying-hands"></i> José: el soñador que fue vendido</h2>
+    <div class="story-text">
+      <p>José era hijo de Jacob y Raquel. Su madre murió al dar a luz a Benjamín cuando José era todavía un niño pequeño. Esa fue su primera gran pérdida. Luego, sus hermanos mayores, consumidos por los celos y el rechazo, lo odiaban. No solo lo despreciaban, sino que <strong>lo arrojaron a un pozo seco, lo vendieron como esclavo por veinte piezas de plata</strong> y le mintieron a su padre durante años. José fue arrancado de su tierra, de su identidad y de todo lo que conocía.</p>
+      <p>En Egipto, trabajó lealmente en casa de Potifar, pero la esposa de su amo lo acusó falsamente de violación. Sin pruebas, sin testigos, fue <strong>encarcelado injustamente por años</strong>. Allí, olvidado, traicionado por el copero que prometió ayudarlo, José vivió el trauma del abandono repetido.</p>
+      
+      <div class="highlight">
+        <i class="fas fa-clipboard-list" style="margin-right: 10px;"></i> <strong>Sus traumas</strong><br>
+        • Muerte materna en la infancia.<br>
+        • Rechazo y violencia fraternal.<br>
+        • Esclavitud y pérdida de libertad.<br>
+        • Falsa acusación y prisión prolongada.<br>
+        • Olvido por parte de quienes había ayudado.
+      </div>
+
+      <p><strong>¿Cómo reaccionó José a sus traumas?</strong> No fue un superhéroe sin cicatrices. Sus reacciones fueron reales: <strong>desconfianza profunda</strong> —cuando sus hermanos llegaron a Egipto, no se reveló de inmediato, los probó una y otra vez. <strong>Llantos contenidos</strong> que finalmente estallaron: la Biblia dice que lloró en siete ocasiones diferentes. Cuando vio a Benjamín, lloró. Cuando se reveló a sus hermanos, lloró tan fuerte que los egipcios lo oyeron. José no reprimía; él sentía, gemía, clamaba. También necesitó <strong>años de proceso</strong> para perdonar. No fue un perdón instantáneo de película; fue un caminar doloroso hacia la reconciliación.</p>
+      
+      <p><strong>¿Cómo sanó?</strong> La sanidad de José comenzó cuando entendió que <strong>Dios era soberano sobre todo el mal que había sufrido</strong>. No minimizó el pecado de sus hermanos: "Vosotros pensasteis mal contra mí", les dijo. Pero añadió: "mas Dios lo encaminó a bien, para hacer lo que vemos hoy, para mantener en vida a mucho pueblo". José aprendió a mirar hacia atrás y ver el hilo de la providencia divina. No justificó el dolor, pero lo colocó dentro de un propósito más grande. Su corazón ya no estaba preso en el pozo; estaba libre para abrazar a sus verdugos.</p>
+    </div>
+  </div>
+
+  <!-- ================= MOISÉS ================= -->
+  <div class="bible-story">
+    <h2><i class="fas fa-mountain"></i> Moisés: un líder marcado por heridas de identidad e ira</h2>
+    <div class="story-text">
+      <p>La historia de Moisés es un testimonio de cómo el trauma puede acompañarnos por décadas sin destruir nuestro llamado. Nació hebreo en un tiempo de genocidio; lo escondieron en una canasta y fue adoptado por la hija del faraón. Creció entre dos mundos —hebreo de sangre, egipcio de cultura—, pero nunca perteneció completamente a ninguno. <strong>Trauma de identidad:</strong> "¿quién soy? ¿de los míos o de los opresores?"</p>
+      <p>A los cuarenta años, al ver a un egipcio golpeando a un hebreo, Moisés lo mató. Esperaba que sus hermanos entendieran que Dios los liberaría por medio de él (Hechos 7:25). Pero al día siguiente, cuando intervino en una pelea entre dos hebreos, uno le espetó: "¿Quién te ha puesto por jefe? ¿Acaso quieres matarme como mataste al egipcio?" Moisés sintió el <strong>fracaso y la vergüenza</strong>. Huyó al desierto y pasó cuarenta años lejos de todo, como un pastor olvidado en Madián.</p>
+      
+      <div class="highlight">
+        <i class="fas fa-crutch" style="margin-right: 10px;"></i> <strong>Heridas profundas de Moisés</strong><br>
+        • Crisis de identidad (ni hebreo ni egipcio).<br>
+        • Violencia y culpa por homicidio.<br>
+        • Rechazo del propio pueblo al que quería liberar.<br>
+        • Destierro y soledad por cuatro décadas.<br>
+        • Problemas del habla ("soy torpe de boca") —posible tartamudez o inseguridad traumática.<br>
+        • Explosiones de ira (rompió las tablas de la ley, mató al egipcio).
+      </div>
+
+      <p>Sus reacciones al trauma fueron evidentes: <strong>inferioridad paralizante</strong> ("¿Quién soy yo para ir al faraón?"), <strong>ira explosiva</strong> que necesitó controlar toda su vida, <strong>tendencia a desanimarse</strong> una y otra vez en el desierto. Esperaba que Israel lo aceptara como libertador inmediato, pero la realidad fue muy distinta. Moisés cargó con la frustración de un pueblo que no confiaba en él, que lo resistía y que varias veces quiso apedrearlo.</p>
+
+      <p><strong>Dios usó a Moisés con todos sus traumas</strong>. No lo sanó instantáneamente de su tartamudez, ni de su temperamento, ni de sus miedos. Pero le dio a Aarón como portavoz, a Jetro como consejero, y a setenta ancianos como apoyo. Moisés aprendió a delegar, a pedir ayuda y a sostenerse en la presencia de Dios. Su debilidad no fue un obstáculo para el poder divino; fue el escenario donde la gloria de Dios se hizo visible. Moisés murió con sus heridas, pero murió como el hombre más humilde sobre la tierra (Números 12:3). El trauma no lo descalificó; lo volvió dependiente.</p>
+    </div>
+  </div>
+
+  <!-- CONCLUSIONES + 5 CONSEJOS -->
+  <div class="section-title">✞ 5 pasos para vencer el poder del trauma</div>
+  <div class="tips-container">
+    <div class="tip-card">
+      <div class="tip-number">1</div>
+      <h4>Identifica tus traumas</h4>
+      <p>No puedes sanar lo que no nombres. Haz una pausa sincera delante de Dios: ¿qué sucesos de tu vida te marcaron más de lo que quisieras admitir? La muerte de alguien, el abandono, palabras hirientes, abuso, indiferencia. <strong>Nómbralo</strong> en oración, aunque duela. El primer paso de la sanidad es la honestidad.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-number">2</div>
+      <h4>Rompe con el poder del pasado</h4>
+      <p>El pasado no desaparece, pero sí puede perder su autoridad sobre tu presente. Decide que esa herida ya no definirá cómo tratas a tu cónyuge, a tus hijos o cómo ves a Dios. Perdona —no porque el otro lo merezca, sino porque tú mereces quedar libre. Romanos 12:2: "transformaos por medio de la renovación de vuestro entendimiento".</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-number">3</div>
+      <h4>No veas a otros a través de tus traumas</h4>
+      <p>El trauma nos da lentes deformados: un esposo desconfiado ve traición donde no la hay; una madre abandonada interpreta cualquier independencia de sus hijos como rechazo. Aprende a separar el dolor viejo de las personas nuevas. No castigues a tu familia por lo que otro te hizo. Pídele al Espíritu Santo que limpie tu mirada.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-number">4</div>
+      <h4>Acepta lo que sucedió como parte de tu historia</h4>
+      <p>Negar el pasado solo entierra las heridas vivas. Aceptar no es justificar el mal, sino reconocer: "esto me pasó, esto dolió, y Dios lo ha visto". José no fingió que no lo vendieron; aceptó la realidad y luego vio la mano de Dios. La aceptación abre la puerta a la integración, no al olvido.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-number">5</div>
+      <h4>Busca ayuda de Dios y de otros</h4>
+      <p>La sanidad no ocurre en aislamiento. Moisés necesitó a Jetro, Aarón y Hur. José requirió años y el momento del perdón con sus hermanos. No tengas miedo de hablar con un pastor, un consejero cristiano o un grupo de apoyo. Dios se revela también a través de personas seguras. La iglesia debe ser una familia que llora con los que lloran.</p>
+    </div>
+  </div>
+
+  <!-- Reflexión final -->
+  <div class="conclusion-card">
+    <i class="fas fa-leaf" style="font-size: 2.5rem; color: #5f9cbf; margin-bottom: 1rem; display: inline-block;"></i>
+    <p style="font-size: 1.25rem; font-family: 'Merriweather', serif; max-width: 800px; margin: 0 auto; line-height: 1.6;">"Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu." (Salmo 34:18)</p>
+    <p style="margin-top: 1.5rem;">Tu trauma no es una sorpresa para Dios. Tampoco es el final de tu historia. José y Moisés no llegaron a la perfección, pero llegaron a la libertad. Lo mismo puede ocurrir en tu familia, en tu corazón. No tienes que esconder más tu iceberg. Cristo ya pagó por la sanidad de tu alma. Da el primer paso hoy.</p>
+  </div>
+
+  <footer class="footer">
+    Fraternidad de la Nueva Vida · Clase "Sanando los traumas" · Basado en el Capítulo 6 del material de discipulado emocionalmente sano.
+  </footer>
+</div>
+</body>
+</html>
